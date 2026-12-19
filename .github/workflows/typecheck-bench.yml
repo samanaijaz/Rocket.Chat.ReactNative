@@ -24,7 +24,7 @@ jobs:
       - name: Install typescript 7.0.2 for the before baseline
         run: |
           mkdir -p "$RUNNER_TEMP/ts702"
-          cd "$RUNNER_TEMP/ts702" && npm init -y >/dev/null && npm install --no-save --no-audit --no-fund typescript@7.0.2 >/dev/null
+          (cd "$RUNNER_TEMP/ts702" && npm init -y >/dev/null && npm install --no-save --no-audit --no-fund typescript@7.0.2 >/dev/null)
           "$RUNNER_TEMP/ts702/node_modules/.bin/tsc" --version
           pnpm exec tsc --version
           pnpm exec tsrs --version
